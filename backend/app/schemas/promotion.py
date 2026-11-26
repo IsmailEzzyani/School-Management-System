@@ -44,7 +44,7 @@ class PromotionOverride(BaseModel):
 
 class PromotionApplyRequest(BaseModel):
     academic_year_id: int
-    target_academic_year_id: int
+    target_academic_year_id: int | None = None
     overrides: list[PromotionOverride] = []
     # Include 'incomplete' students (excluded by default unless overridden).
     include_incomplete: bool = False

@@ -7,8 +7,6 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.services.grades_service import validate_weights_sum_to_one
-
 
 class AcademicYearCreate(BaseModel):
     label: str = Field(min_length=1, max_length=50)
