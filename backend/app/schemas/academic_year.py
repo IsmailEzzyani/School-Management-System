@@ -20,8 +20,7 @@ class AcademicYearCreate(BaseModel):
     passing_mark: Decimal = Field(default=Decimal("10.0"), ge=0, le=20)
 
     @model_validator(mode="after")
-    def check_weights(self):
-        validate_weights_sum_to_one(self.weight_s1, self.weight_s2)
+    def check_dates(self):
         if self.end_date < self.start_date:
             raise ValueError("end_date must not be before start_date")
         return self
@@ -37,9 +36,9 @@ class AcademicYearUpdate(BaseModel):
     passing_mark: Decimal | None = Field(default=None, ge=0, le=20)
 
     @model_validator(mode="after")
-    def check_weights_if_both(self):
-        if self.weight_s1 is not None and self.weight_s2 is not None:
-            validate_weights_sum_to_one(self.weight_s1, self.weight_s2)
+    def check_dates_if_both(self):
+        if self.start_date is not None and self.end_date is not None and self.end_date < self.start_date:
+            raise ValueError("end_date must not be before start_date")
         return self
 
 

@@ -15,6 +15,7 @@ import StudentExams from "./pages/student/StudentExams";
 import StudentNotifications from "./pages/student/StudentNotifications";
 import StudentFeedback from "./pages/student/StudentFeedback";
 import StudentYearResult from "./pages/student/StudentYearResult";
+import StudentHomeworkDetail from "./pages/student/StudentHomeworkDetail";
 
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import TeacherClassDetail from "./pages/teacher/TeacherClassDetail";
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/student/program" element={<StudentProgram />} />
         <Route path="/student/exams" element={<StudentExams />} />
         <Route path="/student/notifications" element={<StudentNotifications />} />
+        <Route path="/student/homework/:id" element={<StudentHomeworkDetail />} />
         <Route path="/student/feedback" element={<StudentFeedback />} />
         <Route path="/student/year-result" element={<StudentYearResult />} />
       </Route>

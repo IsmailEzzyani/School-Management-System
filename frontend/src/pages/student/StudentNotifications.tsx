@@ -37,7 +37,7 @@ export default function StudentNotifications() {
                     {!n.is_read ? <span className="h-2 w-2 rounded-full bg-red-500" /> : null}
                   </div>
                   <div className="mt-1 text-sm">{n.message}</div>
-                  {n.type === "homework" && n.related_id ? <Link to={`/student/notifications`} className="text-xs text-blue-600 underline">homework detail</Link> : null}
+                  {n.type === "homework" && n.related_id ? <Link to={`/student/homework/${n.related_id}`} className="text-xs text-blue-600 underline">homework detail</Link> : null}
                   <div className="text-xs text-gray-400">{new Date(n.created_at).toLocaleString()}</div>
                 </div>
                 {!n.is_read ? <Button variant="secondary" onClick={() => markRead(n.id)}>Mark read</Button> : null}

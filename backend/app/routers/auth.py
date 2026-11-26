@@ -233,8 +233,8 @@ async def change_password(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict:
-    if user.password_hash and payload.current_password is not None:
-        if not verify_password(payload.current_password, user.password_hash):
+    if user.password_hash:
+        if payload.current_password is None or not verify_password(payload.current_password, user.password_hash):
             raise AppError(401, "Current password is incorrect.", INVALID_CREDENTIALS)
     if payload.confirm_password is not None and payload.confirm_password != payload.new_password:
         raise AppError(400, "Passwords do not match.", VALIDATION_ERROR)
