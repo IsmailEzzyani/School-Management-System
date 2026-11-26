@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_db
 from app.core.deps import get_current_user, require_teacher
 from app.core.errors import NOT_FOUND, AppError
+from app.models.enrollment import Enrollment
 from app.models.enums import NotificationType, UserRole
 from app.models.homework import Homework
 from app.models.student import Student
@@ -28,8 +29,9 @@ async def _current_teacher(db: AsyncSession, user: User) -> Teacher:
 
 
 async def _class_student_ids(db: AsyncSession, class_id: int) -> list[int]:
-    rows = (await db.execute(select(Student.id).where(Student.current_class_id == class_id))).scalars().all()
-    return list(rows)
+    current = (await db.execute(select(Student.id).where(Student.current_class_id == class_id))).scalars().all()
+    enrolled = (await db.execute(select(Enrollment.student_id).where(Enrollment.class_id == class_id))).scalars().all()
+    return sorted(set(current) | set(enrolled))
 
 
 @router.get("", response_model=list[HomeworkOut])
