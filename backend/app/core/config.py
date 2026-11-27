@@ -51,8 +51,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
 
     # --- Seeding ---------------------------------------------------------
-    ADMIN_EMAIL: str = "admin@school.local"
-    ADMIN_PASSWORD: str = "ChangeMe123!"
+    ADMIN_EMAIL: str = "ismail.ezzyani.03@gmail.com"
+    ADMIN_PASSWORD: str = "ismail2003"
     ADMIN_FULL_NAME: str = "School Admin"
 
     @property

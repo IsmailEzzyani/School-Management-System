@@ -27,8 +27,8 @@ services:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-school}:${POSTGRES_PASSWORD:-school}@postgres:5432/${POSTGRES_DB:-school}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-generate-a-long-random-secret}
       CORS_ORIGINS: http://localhost:5173
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@school.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe123!}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-ismail.ezzyani.03@gmail.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ismail2003}
       ADMIN_FULL_NAME: ${ADMIN_FULL_NAME:-School Admin}
     ports:
       - "8000:8000"

@@ -48,7 +48,7 @@ export default function Login() {
             Student code, teacher code, or email + password
           </p>
           <Field label="Student / Teacher code or email" error={errors.identifier?.message}>
-            <input className={inputClass} {...register("identifier")} placeholder="STU-2026-0001 / TCH-0001 / admin@school.local" />
+            <input className={inputClass} {...register("identifier")} placeholder="STU-2026-0001 / TCH-0001 / ismail.ezzyani.03@gmail.com" />
           </Field>
           <Field label="Password" error={errors.password?.message}>
             <input type="password" className={inputClass} {...register("password")} />

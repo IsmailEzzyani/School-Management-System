@@ -28,7 +28,7 @@ docker-compose up --build
 On backend startup the container runs `alembic upgrade head`, then `python seed.py`.
 
 **Seeded admin:** `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`
-(default `admin@school.local` / `ChangeMe123!`).
+(default `ismail.ezzyani.03@gmail.com` / `ismail2003`).
 Seed also creates sample levels (Year 1–12), a current 2025-2026 academic year
 (weights 0.4/0.6, passing mark 10.0), sample subjects/classes, a demo teacher
 (`TCH-0001`, temp password `Teacher123!`, must change on first login,
